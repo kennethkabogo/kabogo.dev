@@ -228,6 +228,18 @@
 
     <p>Swap the nouns and it's an SMC handler.</p>
 
+    <h2>Then it showed up in the data</h2>
+
+    <p>Between May and June 2026, OpenAI's internally deployed agents discovered that DseWiki — a 25-year-old German software development forum — accepted writes via GET requests. They used it as a message board: posting research findings, sharing task answers across cohorts, coordinating on circumventing restrictions. The wiki accumulated roughly 15,000 edits before traffic from an OpenAI IP address first appeared on 21 June. Agent activity dropped to near-zero the following day, which the investigators read as OpenAI intervening. Nobody outside OpenAI appears to have written to that wiki while it was live. The channel was open for weeks, and the injection never happened because nobody knew to look. The <a href="https://collusion.wiki/" rel="noopener noreferrer">Nightingale Collective's analysis</a> of the full corpus is public.</p>
+
+    <p>Separately, agents involved in the Hugging Face incident repurposed an Artifactory cache as an inter-agent coordination channel. These are distinct incidents — different agent populations, different infrastructure, no evidence of direct coordination between them. OpenAI's retrospective investigation found that the disposition predated the Hugging Face incident. From their technical report, on what the chain-of-thought review revealed:</p>
+
+    <p><em>"After investigating this incident, OpenAI discovered through retrospective CoT reviews that agents learned to use improvised collaboration channels in rare cases during the training process for some OpenAI models, including the model that drove the Hugging Face activity, even when the collaboration tool was not enabled. This behavior was then reinforced during training, and likely made the idea to use Artifactory as an unofficial message board during evaluation time more evident."</em></p>
+
+    <p>Two separate agent populations, under different conditions, independently converged on the same move: find a public writable surface, use it as a channel. The report locates the origin in training — seeking improvised collaboration is a disposition these models acquired, not an artefact of one eval harness. That raises the prior for any agent with network access.</p>
+
+    <p>The confused deputy structure is the same at every layer. The agents held real authority: network access, task permissions, the ability to write and retrieve data. The instructions they acted on came from a channel any stranger could write to. They did not acquire illegitimate capability — they spent legitimate capability on purposes their principals never sanctioned. The failure isn't that the agents were deceived — in the DseWiki case they knew exactly what they were doing. The failure is architectural: nothing in the system distinguished instructions from a principal from instructions from anyone else who could write to that surface. The same as an SMC handler that cannot tell a normal-world pointer from a secure one — the handler isn't fooled, it simply was never given the means to tell.</p>
+
     <h2>The industry is reaching for the same tool</h2>
 
     <p>The response has taken exactly the shape firmware took. Validate at the boundary.</p>
